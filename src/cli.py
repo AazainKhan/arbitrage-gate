@@ -179,6 +179,14 @@ def comps_add(args: argparse.Namespace) -> None:
     print(f"Added {len(args.prices)} comp(s) for {args.sku}.")
 
 
+def dashboard(args: argparse.Namespace) -> None:
+    from src.dashboard import export_static, serve
+    if args.export:
+        export_static(Path(args.export))
+    else:
+        serve(args.port, args.demo)
+
+
 def main(argv: list[str] | None = None) -> None:
     load_dotenv()
     parser = argparse.ArgumentParser(prog="python -m src.cli", description="Arbitrage-Gate paper-trading engine")
@@ -197,6 +205,11 @@ def main(argv: list[str] | None = None) -> None:
     p = sub.add_parser("verify-hits", help="press y/n on flagged deals to measure precision")
     p.add_argument("--limit", type=int, default=20)
     p.set_defaults(func=verify_hits)
+    p = sub.add_parser("dashboard", help="open the local dashboard (demo data when there is no ledger yet)")
+    p.add_argument("--port", type=int, default=8787)
+    p.add_argument("--demo", action="store_true", help="show sample data even when a ledger exists")
+    p.add_argument("--export", metavar="DIR", help="write a read-only static demo instead of serving")
+    p.set_defaults(func=dashboard)
     sub.add_parser("report", help="rewrite and print PROOF_REPORT.md").set_defaults(func=report)
     p = sub.add_parser("catalog-check", help="show comps and live asking prices per SKU")
     p.add_argument("--allow-ask-proxy", action="store_true")

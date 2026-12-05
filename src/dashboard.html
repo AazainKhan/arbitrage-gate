@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbitrage-Gate</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23175c3f'/%3E%3Cpath d='M4 11.5 8 4.5l4 7' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ground: oklch(98.6% 0.004 150);
+    --panel: oklch(96.4% 0.006 150);
+    --line: oklch(90.5% 0.008 150);
+    --ink: oklch(23% 0.02 155);
+    --ink-2: oklch(45% 0.015 155);
+    --ink-3: oklch(52% 0.012 155);
+    --money: oklch(45% 0.11 155);
+    --money-tint: oklch(94.5% 0.04 155);
+    --warn-ink: oklch(45% 0.1 70);
+    --warn-tint: oklch(95% 0.05 85);
+    --bad-ink: oklch(48% 0.15 27);
+    --bad-tint: oklch(95.5% 0.025 27);
+    --focus: oklch(55% 0.14 155);
+    --radius: 6px;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums;
+    caret-color: var(--money);
+    scrollbar-color: var(--line) transparent;
+  }
+  ::selection { background: var(--money-tint); color: var(--ink); }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-color: var(--ink-2); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+  code { white-space: nowrap; font: 12.5px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+  header.bar { border-bottom: 1px solid var(--line); }
+  header.bar .wrap { display: flex; align-items: center; gap: 16px; min-height: 52px; flex-wrap: wrap; }
+  .brand { font-weight: 650; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+  .brand svg { flex: none; }
+  .meta { color: var(--ink-3); font-size: 13px; display: flex; gap: 14px; flex-wrap: wrap; margin-left: auto; align-items: center; }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--money); display: inline-block; margin-right: 6px; vertical-align: 1px; }
+  .stale .live-dot { background: var(--bad-ink); }
+
+  .notice { background: var(--warn-tint); color: var(--warn-ink); font-size: 13px; }
+  .notice .wrap { padding-top: 9px; padding-bottom: 9px; }
+  .notice code { background: oklch(91% 0.05 85); }
+
+  section { padding-top: 40px; }
+  h2 { font-size: 15px; font-weight: 650; margin: 0 0 12px; letter-spacing: -0.005em; }
+  h2 .count { color: var(--ink-3); font-weight: 500; margin-left: 6px; }
+
+  .lede { padding-top: 36px; }
+  .lede p.headline { font-size: 24px; line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; margin: 0; max-width: 34em; text-wrap: balance; }
+  .lede .headline .amt { color: var(--money); }
+  .lede p.sub { margin: 8px 0 0; color: var(--ink-2); font-size: 15px; max-width: 70ch; }
+  .facts { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 20px 0 0; padding: 0; list-style: none; color: var(--ink-2); }
+  .facts b { color: var(--ink); font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 500; color: var(--ink-3); font-size: 12.5px; padding: 0 12px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th:first-child, td:first-child { padding-left: 0; }
+  th:last-child, td:last-child { padding-right: 0; }
+  .num { text-align: right; white-space: nowrap; }
+  .hits td.profit { font-weight: 650; }
+  .hits .title { display: block; font-weight: 500; max-width: 52ch; }
+  .hits .sku, .small { color: var(--ink-3); font-size: 12.5px; }
+  .hits tr.is-new td { animation: arrive 2.4s cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes arrive { from { background: var(--money-tint); } to { background: transparent; } }
+
+  .tag { display: inline-block; font-size: 12px; line-height: 1; padding: 5px 8px; border-radius: 999px; white-space: nowrap; font-weight: 500; }
+  .tag.ok { background: var(--money-tint); color: var(--money); }
+  .tag.warn { background: var(--warn-tint); color: var(--warn-ink); }
+  .tag.bad { background: var(--bad-tint); color: var(--bad-ink); }
+  .tag.plain { background: var(--panel); color: var(--ink-2); }
+
+  .check { display: inline-flex; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; }
+  .when { white-space: nowrap; }
+  .gone { color: var(--ink-2); white-space: nowrap; }
+  .up { color: var(--money); white-space: nowrap; }
+  .check button {
+    font: inherit; font-size: 12.5px; border: 0; background: transparent; color: var(--ink-2);
+    padding: 5px 11px; cursor: pointer; transition: background-color 150ms ease-out, color 150ms ease-out;
+  }
+  .check button + button { border-left: 1px solid var(--line); }
+  .check button:hover { background: var(--panel); color: var(--ink); }
+  .check button[aria-pressed="true"].yes { background: var(--money); color: #fff; }
+  .check button[aria-pressed="true"].no { background: var(--bad-ink); color: #fff; }
+  .check button:disabled { cursor: progress; opacity: 0.6; }
+  .check button:focus-visible { outline-offset: -2px; }
+
+  .empty { border: 1px dashed var(--line); border-radius: var(--radius); padding: 22px 24px; color: var(--ink-2); max-width: 70ch; }
+  .empty p { margin: 0 0 6px; }
+  .empty p:last-child { margin: 0; }
+
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; padding-bottom: 64px; }
+
+  .funnel { list-style: none; margin: 0; padding: 0; }
+  .funnel li { display: grid; grid-template-columns: 13em 1fr 3em; align-items: center; gap: 12px; padding: 7px 0; }
+  .funnel .track { height: 8px; background: var(--panel); border-radius: 4px; overflow: hidden; }
+  .funnel .fill { height: 100%; background: oklch(72% 0.02 155); border-radius: 0 4px 4px 0; min-width: 2px; transition: width 250ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .funnel li.hit .fill { background: var(--money); }
+  .funnel .n { text-align: right; font-weight: 600; }
+  .note { color: var(--ink-3); font-size: 12.5px; margin: 14px 0 0; max-width: 60ch; }
+
+  .skus td { padding-top: 9px; padding-bottom: 9px; }
+  .note code { white-space: normal; overflow-wrap: anywhere; }
+
+  .err { color: var(--bad-ink); }
+
+  .skeleton { display: block; height: 14px; border-radius: 4px; background: var(--panel); margin: 10px 0; }
+
+  @media (max-width: 900px) {
+    .wrap { padding: 0 18px; }
+    .split { grid-template-columns: 1fr; gap: 8px; }
+    .lede p.headline { font-size: 20px; }
+    .hits thead { display: none; }
+    .hits, .hits tbody, .hits tr, .hits td { display: block; }
+    .hits tr { border-bottom: 1px solid var(--line); padding: 12px 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px 12px; }
+    .hits td { border: 0; padding: 0; text-align: left; }
+    .hits td.listing { grid-column: 1 / -1; }
+    .hits td[data-label]::before { content: attr(data-label); display: block; color: var(--ink-3); font-size: 12px; font-weight: 400; }
+    .hits td.wide { grid-column: span 3; }
+    .funnel li { grid-template-columns: minmax(0, 10em) 1fr 2em; }
+    .skus .p25 { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#175c3f"/><path d="M4 11.5 8 4.5l4 7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Arbitrage-Gate
+    </div>
+    <div class="meta" id="meta"><span>Paper trading. Nothing is bought.</span></div>
+  </div>
+</header>
+<div id="notice"></div>
+
+<main class="wrap" id="app" aria-live="polite">
+  <div class="lede"><span class="skeleton" style="width:60%;height:28px"></span><span class="skeleton" style="width:40%"></span></div>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const usd2 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2 });
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pct = (v) => `${Math.round(v * 100)}%`;
+const mins = (m) => m == null ? "" : m < 90 ? `${Math.round(m)} min` : `${(m / 60).toFixed(1)} h`;
+const clock = (iso) => new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+const day = (iso) => {
+  const d = new Date(iso), t = new Date();
+  return d.toDateString() === t.toDateString() ? "" : d.toLocaleDateString([], { month: "short", day: "numeric" });
+};
+
+let data = null, known = null, lastOk = null, failing = false;
+
+function headline(s) {
+  if (!s.hits) return `<p class="headline">No deal has cleared the trigger yet.</p>`;
+  const parts = [];
+  if (s.margin_confirmed > 0) parts.push(`${usd.format(s.margin_confirmed)} is confirmed by your spot-checks`);
+  if (s.proxy_hits) parts.push(`${usd.format(s.margin_proxy)} is priced from asking prices, not sales`);
+  return `<p class="headline"><span class="amt">${usd.format(s.margin_all)}</span> net margin across ${s.hits} paper deal${s.hits === 1 ? "" : "s"}.</p>
+    ${parts.length ? `<p class="sub">${parts.join(". ").replace(/^./, (c) => c.toUpperCase())}.</p>` : ""}`;
+}
+
+function facts(s) {
+  const items = [`<li><b>${s.screened}</b> screened in ${s.hours.toFixed(1)} h</li>`];
+  items.push(s.checked ? `<li>Precision <b>${s.correct} of ${s.checked}</b> checked (${Math.round(100 * s.correct / s.checked)}%)</li>`
+                       : `<li>Precision <b>not measured</b>${s.hits ? ": mark deals below" : ""}</li>`);
+  if (s.median_detect_min != null) items.push(`<li>Spotted <b>${mins(s.median_detect_min)}</b> after listing (median)</li>`);
+  if (s.hits) items.push(`<li><b>${s.gone} of ${s.hits}</b> gone within 24 h${s.median_gone_min != null ? `, median <b>${mins(s.median_gone_min)}</b>` : ""}</li>`);
+  return `<ul class="facts">${items.join("")}</ul>`;
+}
+
+function basisTag(h) {
+  return h.basis === "seeded"
+    ? `<span title="Resale priced from the 25th percentile of sold comps you seeded">Sold comps</span>`
+    : `<span class="tag warn" title="No sold comps: resale priced from live asking prices with a 20% haircut. Margin is unverified.">Asking prices, unverified</span>`;
+}
+
+function statusTag(h) {
+  if (h.gone_after_min != null) return `<span class="gone">Gone after ${mins(h.gone_after_min)}</span>`;
+  return h.tracking ? `<span class="up">Still listed</span>` : `<span class="gone">Not tracked after 24 h</span>`;
+}
+
+function checkControl(h) {
+  if (data.readonly) {
+    const v = h.verified;
+    return v == null ? `<span class="small when">Not checked</span>` : v ? `<span class="tag ok">Real deal</span>` : `<span class="tag bad">Not a deal</span>`;
+  }
+  return `<span class="check" role="group" aria-label="Is this a real deal on the right working item?">
+    <button class="yes" data-id="${esc(h.id)}" data-v="true" aria-pressed="${h.verified === true}">Yes</button>
+    <button class="no" data-id="${esc(h.id)}" data-v="false" aria-pressed="${h.verified === false}">No</button></span>`;
+}
+
+function hitsTable(d) {
+  if (!d.hits.length) return `<div class="empty">
+    <p>A listing lands here when it clears every check: the right working single unit, at least ${usd.format(d.thresholds.profit)} net profit and ${pct(d.thresholds.roi)} ROI after fees, tax and shipping.</p>
+    <p class="small">${d.skus.filter((s) => s.status === "ready").length ? "Keep the run going." : "No SKU has enough sold comps yet, so nothing can fire. Seed them below or run with <code>--allow-ask-proxy</code>."}</p></div>`;
+  const rows = d.hits.map((h) => `<tr class="${known && !known.has(h.id) ? "is-new" : ""}">
+      <td class="small when" data-label="Spotted">${clock(h.detected_at)}${day(h.detected_at) ? `<br>${day(h.detected_at)}` : ""}</td>
+      <td class="listing"><a class="title" href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.title)}</a><span class="sku">${esc(h.sku_name)}</span></td>
+      <td class="num" data-label="Ask">${usd.format(h.ask)}</td>
+      <td class="num" data-label="All-in cost" title="Ask + shipping + estimated tax">${usd.format(h.net_cost)}</td>
+      <td class="num" data-label="Resale" title="25th percentile price, minus fees and outbound shipping">${usd.format(h.resale)}</td>
+      <td class="num profit" data-label="Profit">${usd.format(h.profit)}</td>
+      <td class="num" data-label="ROI">${pct(h.roi)}</td>
+      <td data-label="Priced from">${basisTag(h)}</td>
+      <td data-label="On eBay">${statusTag(h)}</td>
+      <td class="wide" data-label="Real deal?">${checkControl(h)}</td>
+    </tr>`).join("");
+  return `<table class="hits"><thead><tr>
+      <th>Spotted</th><th>Listing</th><th class="num">Ask</th><th class="num">All-in cost</th><th class="num">Resale</th>
+      <th class="num">Profit</th><th class="num">ROI</th><th>Priced from</th><th>On eBay</th><th>Real deal?</th>
+    </tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function funnel(d) {
+  const max = Math.max(1, ...d.funnel.map((f) => f.count));
+  return `<ul class="funnel">${d.funnel.map((f) => `<li class="${f.stage}">
+      <span>${esc(f.label)}</span>
+      <span class="track" aria-hidden="true"><span class="fill" style="display:block;width:${(100 * f.count) / max}%"></span></span>
+      <span class="n">${f.count}</span></li>`).join("")}</ul>
+    <p class="note">Where each screened listing stopped. Most should fall out early, before any paid model call.</p>`;
+}
+
+function skus(d) {
+  const label = {
+    ready: () => `<span class="tag ok">Ready</span>`,
+    proxy: () => `<span class="tag warn">Asking prices only</span>`,
+    suspect: () => `<span class="tag bad">Comps look high</span>`,
+    needs_comps: (s) => `<span class="tag plain">Needs ${s.needed - s.comps} more comp${s.needed - s.comps === 1 ? "" : "s"}</span>`,
+  };
+  const waiting = d.skus.filter((s) => s.status === "needs_comps");
+  return `<table class="skus"><thead><tr><th>SKU</th><th class="num">Sold comps</th><th class="num p25">p25 sold</th><th>Status</th></tr></thead><tbody>
+    ${d.skus.map((s) => `<tr><td>${esc(s.name)}<br><span class="small">${esc(s.key)}</span></td>
+      <td class="num">${s.comps}</td><td class="num p25">${s.p25 == null ? "" : usd.format(s.p25)}</td><td>${label[s.status](s)}</td></tr>`).join("")}
+    </tbody></table>
+    ${waiting.length ? `<p class="note">Add five recent sold prices from eBay's Sold filter: <code>python -m src.cli comps add ${esc(waiting[0].key)} &lt;price&gt; &lt;price&gt; …</code></p>` : ""}`;
+}
+
+function render() {
+  const d = data, s = d.summary;
+  const ready = d.skus.filter((x) => x.status === "ready").length;
+  $("#notice").innerHTML = d.mode === "live" ? "" : `<div class="notice"><div class="wrap">${
+    d.mode === "static" ? "Read-only demo: sample listings with hand-written model answers."
+      : "Demo data: sample listings with hand-written model answers. Run <code>python -m src.cli live-prove</code> to fill the real ledger."
+  }</div></div>`;
+  $("#app").innerHTML = `
+    <section class="lede">${headline(s)}${facts(s)}</section>
+    <section><h2>Deals<span class="count">${d.hits.length}</span></h2>${hitsTable(d)}</section>
+    <div class="split">
+      <section><h2>Funnel</h2>${funnel(d)}</section>
+      <section><h2>SKUs<span class="count">${ready} of ${d.skus.length} ready</span></h2>${skus(d)}</section>
+    </div>`;
+  known = new Set(d.hits.map((h) => h.id));
+  renderMeta();
+}
+
+function renderMeta() {
+  if (!data) return;
+  const src = data.mode === "live" ? `Ledger <code>${esc(data.source)}</code>` : "Sample data";
+  const when = lastOk ? `Updated ${lastOk.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" })}` : "";
+  $("#meta").className = "meta" + (failing ? " stale" : "");
+  $("#meta").innerHTML = `<span>Paper trading. Nothing is bought.</span><span>${src}</span>
+    ${data.readonly ? "" : `<span><span class="live-dot" aria-hidden="true"></span>${failing ? `<span class="err">Can't reach the dashboard server. Retrying.</span>` : when}</span>`}`;
+}
+
+async function load() {
+  try {
+    const r = await fetch("api/state", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    data = await r.json();
+    lastOk = new Date(); failing = false;
+    render();
+  } catch (e) {
+    failing = true;
+    if (!data) $("#app").innerHTML = `<section class="lede"><p class="headline">Can't load the ledger.</p>
+      <p class="sub">Start the server with <code>python -m src.cli dashboard</code> and reload this page.</p></section>`;
+    renderMeta();
+  }
+}
+
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest(".check button");
+  if (!b) return;
+  const id = b.dataset.id, chosen = b.dataset.v === "true";
+  const hit = data.hits.find((h) => h.id === id);
+  const verdict = hit.verified === chosen ? null : chosen;
+  b.parentElement.querySelectorAll("button").forEach((x) => (x.disabled = true));
+  try {
+    const r = await fetch("api/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, verdict }) });
+    if (!r.ok) throw new Error(r.status);
+    await load();
+  } catch {
+    b.parentElement.querySelectorAll("button").forEach((x) => (x.disabled = false));
+    b.parentElement.insertAdjacentHTML("afterend", `<div class="small err">Not saved. Try again.</div>`);
+  }
+});
+
+load();
+setInterval(() => { if (!data || !data.readonly) load(); }, 10000);
+</script>
+</body>
+</html>

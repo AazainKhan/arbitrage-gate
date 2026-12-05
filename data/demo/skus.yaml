@@ -1,0 +1,7 @@
+# Demo catalog for `dashboard --demo`. Sample data, not real market prices.
+- {key: cisco-c9300-48p, family: cisco-catalyst, name: "Cisco Catalyst 9300 48-port PoE+ switch", query: "Cisco C9300-48P", outbound_shipping: "45", inbound_shipping_default: "40"}
+- {key: cisco-c9300-24p, family: cisco-catalyst, name: "Cisco Catalyst 9300 24-port PoE+ switch", query: "Cisco C9300-24P", outbound_shipping: "40", inbound_shipping_default: "35"}
+- {key: arista-7050sx3-48yc8, family: datacenter-switch, name: "Arista 7050SX3-48YC8 25G switch", query: "Arista DCS-7050SX3-48YC8", outbound_shipping: "45", inbound_shipping_default: "40"}
+- {key: keysight-34465a, family: bench, name: "Keysight 34465A 6.5 digit multimeter", query: "Keysight 34465A", outbound_shipping: "30", inbound_shipping_default: "25"}
+- {key: fluke-289, family: fluke, name: "Fluke 289 logging multimeter", query: "Fluke 289", outbound_shipping: "18", inbound_shipping_default: "15"}
+- {key: fluke-1587fc, family: fluke, name: "Fluke 1587 FC insulation multimeter", query: "Fluke 1587 FC", outbound_shipping: "18", inbound_shipping_default: "15"}

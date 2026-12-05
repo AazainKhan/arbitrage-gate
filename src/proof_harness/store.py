@@ -83,8 +83,9 @@ class Store:
     def unverified(self, limit: int) -> list[sqlite3.Row]:
         return self.db.execute("SELECT * FROM paper_trade_ledger WHERE verified IS NULL ORDER BY detected_at LIMIT ?", (limit,)).fetchall()
 
-    def set_verified(self, item_id: str, ok: bool) -> None:
-        self.db.execute("UPDATE paper_trade_ledger SET verified=? WHERE item_id=?", (1 if ok else 0, item_id))
+    def set_verified(self, item_id: str, ok: bool | None) -> None:
+        """Record a spot-check: True real deal, False not, None clears it."""
+        self.db.execute("UPDATE paper_trade_ledger SET verified=? WHERE item_id=?", (None if ok is None else int(ok), item_id))
         self.db.commit()
 
     def funnel(self) -> dict[str, int]:
