@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.sqlite3*
+PROOF_REPORT.md
+.pytest_cache/
