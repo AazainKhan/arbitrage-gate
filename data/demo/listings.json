@@ -1,0 +1,307 @@
+{
+ "note": "Sample listings with hand-written model answers for `dashboard --demo`. Not real listings.",
+ "listings": [
+  {
+   "listing": {
+    "item_id": "v1|2001|0",
+    "title": "Cisco C9300-48P-A 48 port PoE switch - office closure, must go",
+    "description": "Pulled from our working rack last week. Tested, factory reset.",
+    "condition": "Used",
+    "price": "450",
+    "shipping_cost": "35",
+    "url": "https://www.ebay.com/itm/2001",
+    "query_sku": "cisco-c9300-48p"
+   },
+   "listed_minutes_ago": 341,
+   "seen_after_minutes": 6,
+   "coarse": 0.97,
+   "evaluation": {
+    "matches_known_sku": 0.98,
+    "identified_sku": "cisco-c9300-48p",
+    "identified_sku_confidence": 0.96,
+    "is_working_condition": 0.97,
+    "lot_kind": "single_unit",
+    "lot_confidence": 0.95,
+    "seller_urgency": 1.9
+   },
+   "gone_after_minutes": 38,
+   "verified": true
+  },
+  {
+   "listing": {
+    "item_id": "v1|2002|0",
+    "title": "Cisco C9300-48P BOX ONLY READ DESC",
+    "description": "",
+    "condition": "Used",
+    "price": "60",
+    "shipping_cost": "10",
+    "url": "https://www.ebay.com/itm/2002",
+    "query_sku": "cisco-c9300-48p"
+   },
+   "listed_minutes_ago": 322,
+   "seen_after_minutes": 5
+  },
+  {
+   "listing": {
+    "item_id": "v1|2003|0",
+    "title": "PWR-C1-715WAC power supply for Cisco C9300-48P",
+    "description": "",
+    "condition": "Used",
+    "price": "150",
+    "shipping_cost": "12",
+    "url": "https://www.ebay.com/itm/2003",
+    "query_sku": "cisco-c9300-48p"
+   },
+   "listed_minutes_ago": 300,
+   "seen_after_minutes": 5,
+   "coarse": 0.04
+  },
+  {
+   "listing": {
+    "item_id": "v1|2004|0",
+    "title": "Cisco C9300-24P-E switch, pulled from working closet",
+    "description": "",
+    "condition": "Used",
+    "price": "260",
+    "shipping_cost": "30",
+    "url": "https://www.ebay.com/itm/2004",
+    "query_sku": "cisco-c9300-24p"
+   },
+   "listed_minutes_ago": 287,
+   "seen_after_minutes": 7,
+   "coarse": 0.95,
+   "evaluation": {
+    "matches_known_sku": 0.98,
+    "identified_sku": "cisco-c9300-24p",
+    "identified_sku_confidence": 0.91,
+    "is_working_condition": 0.97,
+    "lot_kind": "single_unit",
+    "lot_confidence": 0.95,
+    "seller_urgency": 1.2
+   },
+   "gone_after_minutes": 122,
+   "verified": false
+  },
+  {
+   "listing": {
+    "item_id": "v1|2005|0",
+    "title": "Lot of 10 Cisco C9300-48P-A switches",
+    "description": "",
+    "condition": "Used",
+    "price": "900",
+    "shipping_cost": "120",
+    "url": "https://www.ebay.com/itm/2005",
+    "query_sku": "cisco-c9300-48p"
+   },
+   "listed_minutes_ago": 260,
+   "seen_after_minutes": 5,
+   "coarse": 0.93,
+   "evaluation": {
+    "matches_known_sku": 0.98,
+    "identified_sku": "cisco-c9300-48p",
+    "identified_sku_confidence": 0.96,
+    "is_working_condition": 0.97,
+    "lot_kind": "multi_unit_lot",
+    "lot_confidence": 0.95,
+    "seller_urgency": 1.2
+   }
+  },
+  {
+   "listing": {
+    "item_id": "v1|2006|0",
+    "title": "Fluke 289 True RMS multimeter with leads",
+    "description": "",
+    "condition": "Used",
+    "price": "210",
+    "shipping_cost": "15",
+    "url": "https://www.ebay.com/itm/2006",
+    "query_sku": "fluke-289"
+   },
+   "listed_minutes_ago": 231,
+   "seen_after_minutes": 5,
+   "coarse": 0.96,
+   "evaluation": {
+    "matches_known_sku": 0.98,
+    "identified_sku": "fluke-289",
+    "identified_sku_confidence": 0.96,
+    "is_working_condition": 0.97,
+    "lot_kind": "single_unit",
+    "lot_confidence": 0.95,
+    "seller_urgency": 1.2
+   }
+  },
+  {
+   "listing": {
+    "item_id": "v1|2007|0",
+    "title": "Keysight 34465A Truevolt 6.5 digit DMM, cal 2025",
+    "description": "",
+    "condition": "Used",
+    "price": "520",
+    "shipping_cost": "25",
+    "url": "https://www.ebay.com/itm/2007",
+    "query_sku": "keysight-34465a"
+   },
+   "listed_minutes_ago": 198,
+   "seen_after_minutes": 4,
+   "coarse": 0.98,
+   "evaluation": {
+    "matches_known_sku": 0.98,
+    "identified_sku": "keysight-34465a",
+    "identified_sku_confidence": 0.96,
+    "is_working_condition": 0.97,
+    "lot_kind": "single_unit",
+    "lot_confidence": 0.95,
+    "seller_urgency": 1.4
+   }
+  },
+  {
+   "listing": {
+    "item_id": "v1|2008|0",
+    "title": "Fluke 289 multimeter",
+    "description": "",
+    "condition": "For parts or not working",
+    "price": "200",
+    "shipping_cost": "15",
+    "url": "https://www.ebay.com/itm/2008",
+    "query_sku": "fluke-289"
+   },
+   "listed_minutes_ago": 176,
+   "seen_after_minutes": 5
+  },
+  {
+   "listing": {
+    "item_id": "v1|2009|0",
+    "title": "Keysight 34465A digital multimeter, lightly used",
+    "description": "",
+    "condition": "Used",
+    "price": "640",
+    "shipping_cost": "25",
+    "url": "https://www.ebay.com/itm/2009",
+    "query_sku": "keysight-34465a"
+   },
+   "listed_minutes_ago": 150,
+   "seen_after_minutes": 5,
+   "coarse": 0.97,
+   "evaluation": {
+    "matches_known_sku": 0.98,
+    "identified_sku": "keysight-34465a",
+    "identified_sku_confidence": 0.96,
+    "is_working_condition": 0.97,
+    "lot_kind": "single_unit",
+    "lot_confidence": 0.95,
+    "seller_urgency": 1.2
+   }
+  },
+  {
+   "listing": {
+    "item_id": "v1|2010|0",
+    "title": "Fluke 287 logging multimeter (like 289)",
+    "description": "",
+    "condition": "Used",
+    "price": "230",
+    "shipping_cost": "15",
+    "url": "https://www.ebay.com/itm/2010",
+    "query_sku": "fluke-289"
+   },
+   "listed_minutes_ago": 131,
+   "seen_after_minutes": 5,
+   "coarse": 0.71,
+   "evaluation": {
+    "matches_known_sku": 0.31,
+    "identified_sku": "fluke-287",
+    "identified_sku_confidence": 0.88,
+    "is_working_condition": 0.97,
+    "lot_kind": "single_unit",
+    "lot_confidence": 0.95,
+    "seller_urgency": 1.2
+   }
+  },
+  {
+   "listing": {
+    "item_id": "v1|2011|0",
+    "title": "Arista DCS-7050SX3-48YC8-R 25G switch, decommissioned",
+    "description": "",
+    "condition": "Used",
+    "price": "1900",
+    "shipping_cost": "80",
+    "url": "https://www.ebay.com/itm/2011",
+    "query_sku": "arista-7050sx3-48yc8"
+   },
+   "listed_minutes_ago": 97,
+   "seen_after_minutes": 8,
+   "coarse": 0.96,
+   "evaluation": {
+    "matches_known_sku": 0.98,
+    "identified_sku": "arista-7050sx3-48yc8",
+    "identified_sku_confidence": 0.96,
+    "is_working_condition": 0.97,
+    "lot_kind": "single_unit",
+    "lot_confidence": 0.95,
+    "seller_urgency": 1.6
+   }
+  },
+  {
+   "listing": {
+    "item_id": "v1|2012|0",
+    "title": "Cisco C9300-24P switch, no returns, could not test",
+    "description": "",
+    "condition": "Used",
+    "price": "240",
+    "shipping_cost": "30",
+    "url": "https://www.ebay.com/itm/2012",
+    "query_sku": "cisco-c9300-24p"
+   },
+   "listed_minutes_ago": 64,
+   "seen_after_minutes": 5,
+   "coarse": 0.9,
+   "evaluation": {
+    "matches_known_sku": 0.98,
+    "identified_sku": "cisco-c9300-24p",
+    "identified_sku_confidence": 0.96,
+    "is_working_condition": 0.41,
+    "lot_kind": "single_unit",
+    "lot_confidence": 0.95,
+    "seller_urgency": 1.2
+   }
+  },
+  {
+   "listing": {
+    "item_id": "v1|2013|0",
+    "title": "Arista 7050SX3 fan module FAN-7002-F",
+    "description": "",
+    "condition": "Used",
+    "price": "120",
+    "shipping_cost": "15",
+    "url": "https://www.ebay.com/itm/2013",
+    "query_sku": "arista-7050sx3-48yc8"
+   },
+   "listed_minutes_ago": 40,
+   "seen_after_minutes": 5,
+   "coarse": 0.06
+  },
+  {
+   "listing": {
+    "item_id": "v1|2014|0",
+    "title": "Keysight 34465A 6.5 digit multimeter, tested",
+    "description": "",
+    "condition": "Used",
+    "price": "585",
+    "shipping_cost": "0",
+    "url": "https://www.ebay.com/itm/2014",
+    "query_sku": "keysight-34465a"
+   },
+   "listed_minutes_ago": 18,
+   "seen_after_minutes": 5,
+   "coarse": 0.97,
+   "evaluation": {
+    "matches_known_sku": 0.98,
+    "identified_sku": "keysight-34465a",
+    "identified_sku_confidence": 0.96,
+    "is_working_condition": 0.97,
+    "lot_kind": "single_unit",
+    "lot_confidence": 0.95,
+    "seller_urgency": 1.2
+   }
+  }
+ ]
+}
