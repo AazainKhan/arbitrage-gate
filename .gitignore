@@ -5,3 +5,4 @@ __pycache__/
 *.sqlite3*
 PROOF_REPORT.md
 .pytest_cache/
+deals.ics

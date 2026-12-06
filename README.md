@@ -55,6 +55,29 @@ conservative_resale = p25_sold * (1 - platform_fee_rate) - outbound_shipping
 net_profit_usd      = conservative_resale - net_cost
 ```
 
+## Deal agent: negotiate, buy, relist
+
+Turns a find into money. It writes every message, but **you hit send**, and **nothing gets bought without your yes**.
+
+```bash
+# 1. A find. Checks demand (5+ sold in 30 days, sell-through >= 0.5) and profit ($250 / 60% ROI local, $150 / 35% eBay)
+python -m src.cli deals add facebook "RTX 4090 Founders Edition" 1800 --p25 2600 --sold-30d 14 --active 10 --ship 40 --km 30 --hours 1
+# 2. Seller countered? Get the next message (max 2 concessions, then it walks)
+python -m src.cli deals reply 1 1650
+# 3. Seller agreed: sends you a one-tap BUY? with price, profit and pickup time
+python -m src.cli deals agree 1 --pickup 2026-12-08T18:00 --where "Yonge & Bloor"
+python -m src.cli deals approve 1        # or tap ✅ in Telegram (run `deals telegram-poll`)
+python -m src.cli deals bought 1
+# 4. Relist: eBay goes live via the official API; Facebook, Kijiji, Craigslist get ready-to-post packs
+python -m src.cli deals relist 1 --category 27386
+python -m src.cli deals sold 1 2550
+```
+
+- **Negotiation:** opens at the lower of 70% of the asking price and 85% of your max price. Leans on cash, pickup today and walking away. A guard blocks fake competing buyers, fake deadlines and lies.
+- **Sites:** Facebook, Kijiji and Craigslist have no API and ban bots (Craigslist's terms charge $500 per unsolicited message). So the agent only writes drafts for them. eBay listings are created through the official Sell Inventory API (`EBAY_USER_TOKEN` + policy ids in `.env`).
+- **Calendar:** each deal is one Google Calendar event that changes title and color as the deal moves (yellow = needs your yes, green = pickup, blue = listed). Claude syncs it through the Google Calendar connector (`deals events`), or set `GOOGLE_*` in `.env` to sync straight from here. `deals ics` writes a calendar file.
+- **Dubai:** approvals are blocked Dec 11 2026 to Jan 4 2027.
+
 ## Limits in this version
 
 - eBay only. Facebook Marketplace has no public API and is not scraped.
