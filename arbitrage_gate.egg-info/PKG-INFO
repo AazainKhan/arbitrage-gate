@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: arbitrage-gate
+Version: 0.1.0
+Summary: Paper-trading engine that flags underpriced enterprise hardware on public marketplaces
+Requires-Python: >=3.12
+Requires-Dist: httpx>=0.27
+Requires-Dist: pydantic>=2.7
+Requires-Dist: pyyaml>=6
+Requires-Dist: typesafe-sdk<0.8,>=0.7
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.23; extra == "dev"

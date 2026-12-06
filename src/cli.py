@@ -209,6 +209,8 @@ def main(argv: list[str] | None = None) -> None:
     a.add_argument("--date", help="sold date YYYY-MM-DD (default today)")
     a.add_argument("--source", default="manual: eBay sold listings")
     a.set_defaults(func=comps_add)
+    from src.deals.cli import add_parser as add_deals_parser
+    add_deals_parser(sub)
     args = parser.parse_args(argv)
     result = args.func(args)
     if asyncio.iscoroutine(result):
